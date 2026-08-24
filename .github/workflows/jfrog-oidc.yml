@@ -7,6 +7,7 @@ permissions:
 env:
   JFROG_CLI_BUILD_NAME: krypto-build
   JFROG_CLI_BUILD_NUMBER: ${{ github.run_number }}
+  JFROG_CLI_BUILD_PROJECT: krypto-data
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
@@ -24,10 +25,10 @@ jobs:
       - name: Create dummy manifest file
         run: echo "DLT Manifest - Build $(date)" > dlt-manifest.txt
       - name: Upload artifact to Artifactory
-        run: jf rt upload dlt-manifest.txt krypto-data-npm-dev-local/ --build-name=krypto-build --build-number=${{ github.run_number }}
+        run: jf rt upload dlt-manifest.txt krypto-data-npm-dev-local/ --build-name=krypto-build --build-number=${{ github.run_number }} --project=krypto-data
       - name: Collect Git metadata
-        run: jf rt build-add-git krypto-build ${{ github.run_number }}
+        run: jf rt build-add-git krypto-build ${{ github.run_number }} --project=krypto-data
       - name: Collect environment variables
-        run: jf rt build-collect-env krypto-build ${{ github.run_number }}
+        run: jf rt build-collect-env krypto-build ${{ github.run_number }} --project=krypto-data
       - name: Publish build info
         run: jf rt build-publish krypto-build ${{ github.run_number }} --project=krypto-data
