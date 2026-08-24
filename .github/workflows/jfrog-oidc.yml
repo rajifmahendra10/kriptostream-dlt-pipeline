@@ -4,6 +4,9 @@ on:
 permissions:
   id-token: write
   contents: read
+env:
+  JFROG_CLI_BUILD_NAME: krypto-build
+  JFROG_CLI_BUILD_NUMBER: ${{ github.run_number }}
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
@@ -17,10 +20,11 @@ jobs:
         with:
           oidc-provider-name: krypto-data-github-oidc
           oidc-audience: krypto-data-github-oidc
+          disable-auto-build-publish: true
       - name: Create dummy manifest file
         run: echo "DLT Manifest - Build $(date)" > dlt-manifest.txt
       - name: Upload artifact to Artifactory
-        run: jf rt upload dlt-manifest.txt krypto-data-npm-dev-local/ --build-name=krypto-build --build-number=${{ github.run_number }}
+        run: jf rt upload dlt-manifest.txt krypto-data-npm-dev-local/
       - name: Collect Git metadata
         run: jf rt build-add-git krypto-build ${{ github.run_number }}
       - name: Collect environment variables
