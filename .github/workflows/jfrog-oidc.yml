@@ -24,7 +24,7 @@ jobs:
       - name: Create dummy manifest file
         run: echo "DLT Manifest - Build $(date)" > dlt-manifest.txt
       - name: Upload artifact to Artifactory
-        run: jf rt upload dlt-manifest.txt krypto-data-npm-dev-local/
+        run: jf rt upload dlt-manifest.txt krypto-data-npm-dev-local/ --build-name=krypto-build --build-number=${{ github.run_number }}
       - name: Collect Git metadata
         run: jf rt build-add-git krypto-build ${{ github.run_number }}
       - name: Collect environment variables
