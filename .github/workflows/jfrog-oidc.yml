@@ -1,37 +1,29 @@
 name: JFrog OIDC Pipeline
-
 on:
   workflow_dispatch:
-
 permissions:
   id-token: write
   contents: read
-
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
       - name: Setup JFrog CLI
         uses: jfrog/setup-jfrog-cli@v4
         env:
           JF_URL: https://trial3bw7au.jfrog.io
         with:
           oidc-provider-name: krypto-data-github-oidc
-
+          oidc-audience: krypto-data-github-oidc
       - name: Create dummy manifest file
         run: echo "DLT Manifest - Build $(date)" > dlt-manifest.txt
-
       - name: Upload artifact to Artifactory
         run: jf rt upload dlt-manifest.txt krypto-data-npm-dev-local/
-
       - name: Collect Git metadata
         run: jf rt build-add-git krypto-build ${{ github.run_number }}
-
       - name: Collect environment variables
         run: jf rt build-collect-env krypto-build ${{ github.run_number }}
-
       - name: Publish build info
         run: jf rt build-publish krypto-build ${{ github.run_number }} --project=krypto-data
