@@ -1,0 +1,12 @@
+{
+  "name": "kriptostream-dlt-pipeline",
+  "version": "1.0.0",
+  "description": "KriptoStream DLT data pipeline",
+  "main": "index.js",
+  "dependencies": {
+    "lodash": "4.17.11"
+  },
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0"
+  }
+}
